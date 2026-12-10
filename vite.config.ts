@@ -19,6 +19,5 @@ export default defineConfig({
       filter: ({ path }: { path: string }) => !path.includes("#"),
     },
     pages: [{ path: "/404" }],
-    spa: { enabled: true, prerender: { outputPath: '/index.html' } },
   },
 });
