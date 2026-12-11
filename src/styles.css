@@ -945,7 +945,7 @@ section[aria-labelledby="hero-title"] .mt-12 li:hover {
 /* Decorative personal identity badge attached to the 3D laptop scene. */
 .developer-universe { position: relative; }
 .developer-universe::before {
-  content: "PO  /  PARTH ODHAWANI";
+  content: "PO  /  PARTH ODHAVANI";
   position: absolute;
   z-index: 12;
   top: 2%;
