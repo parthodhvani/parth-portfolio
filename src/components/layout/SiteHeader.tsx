@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useRef } from "react";
+import { ArrowUpRight, Menu, X, ArrowUp } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { sectionNav } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { socialLinks } from "@/content/social-links";
@@ -13,14 +13,13 @@ import { SectionLink } from "./SectionLink";
 
 const sectionIds = sectionNav.map((item) => item.id);
 
-/** The "PO" mark, identical to public/favicon.svg. */
 export function Monogram({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 32 32"
       aria-hidden="true"
       focusable="false"
-      className={cn("size-8 shrink-0", className)}
+      className={cn("site-brand__mark-svg size-8 shrink-0", className)}
     >
       <rect
         x="0.75"
@@ -53,6 +52,31 @@ export function SiteHeader() {
   const active = useActiveSection(sectionIds, isHome);
   const scrolled = useScrolledPast(8);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateProgress = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const root = document.documentElement;
+        const scrollable = root.scrollHeight - window.innerHeight;
+        setScrollProgress(scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0);
+        
+        // Show Back to Top button after 300px
+        setShowBackToTop(window.scrollY > 300);
+      });
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
 
   const currentFor = (id: string) => {
     if (isHome) return active === id;
@@ -68,20 +92,27 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "animated-header fixed inset-x-0 top-0 z-[var(--z-header)] h-[var(--header-height)] border-b transition-all duration-500",
+          "site-header fixed inset-x-0 top-0 z-[var(--z-header)] h-[var(--header-height)] border-b transition-all duration-500",
           scrolled
-            ? "border-white/70 bg-white/85 shadow-[0_8px_35px_-22px_rgba(30,55,100,.28)] backdrop-blur-2xl"
+            ? "site-header--scrolled border-white/70 bg-white/88 shadow-[0_8px_35px_-22px_rgba(30,55,100,.28)] backdrop-blur-2xl"
             : "border-transparent bg-bg/70 backdrop-blur-lg",
         )}
       >
-        <div aria-hidden="true" className="header-aura header-aura-one" />
-        <div aria-hidden="true" className="header-aura header-aura-two" />
-        <div className="header-shimmer" aria-hidden="true" />
-        <div className="page-container header-inner flex h-full items-center justify-between gap-6">
+        <div
+          className="site-header__progress"
+          role="progressbar"
+          aria-label="Page scroll progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(scrollProgress)}
+        >
+          <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
+        </div>
+        <div className="site-header__inner page-container flex h-full items-center justify-between gap-6">
           <Link
             to="/"
             activeOptions={{ exact: true }}
-            className="header-brand group flex items-center gap-3 rounded-full py-1.5 pr-4 transition-all hover:bg-white/70"
+            className="site-brand group flex items-center gap-2 sm:gap-3 rounded-full py-1.5 pr-2 sm:pr-4 transition-all hover:bg-white/70"
             onClick={(event) => {
               if (isHome && scrollToSection("top")) event.preventDefault();
             }}
@@ -96,7 +127,7 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="header-nav flex items-center gap-1">
+            <ul className="site-nav flex items-center gap-1">
               {sectionNav.map((item) => {
                 const current = currentFor(item.id);
                 return (
@@ -105,11 +136,11 @@ export function SiteHeader() {
                       id={item.id}
                       aria-current={current ? "location" : undefined}
                       className={cn(
-                        "nav-glow header-nav-link relative block rounded-full px-3.5 py-2 text-[0.82rem] font-medium transition-all duration-300",
+                        "nav-glow site-nav__link relative block rounded-full px-3.5 py-2 text-[0.82rem] font-medium transition-all duration-300",
                         current ? "text-fg" : "text-fg-muted hover:text-fg",
                       )}
                     >
-                      <span className="nav-label">{item.label}</span>
+                      {item.label}
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -142,7 +173,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={openMenu}
-              className="grid size-11 place-items-center rounded-full border border-line-strong bg-white text-fg shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50 lg:hidden"
+              className="header-menu-trigger grid size-11 place-items-center rounded-full border border-line-strong bg-white text-fg shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50 lg:hidden"
               aria-label="Open menu"
               aria-haspopup="dialog"
             >
@@ -152,10 +183,11 @@ export function SiteHeader() {
         </div>
       </header>
 
+      {/* Mobile Menu Dialog */}
       <dialog
         ref={dialogRef}
         aria-label="Site menu"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-[#f6f8fc] p-0 text-fg backdrop:bg-slate-900/30 backdrop:backdrop-blur-sm open:animate-fade lg:hidden"
+        className="site-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-[#f6f8fc] p-0 text-fg backdrop:bg-slate-900/30 backdrop:backdrop-blur-sm open:animate-fade lg:hidden"
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu();
         }}
@@ -163,7 +195,7 @@ export function SiteHeader() {
         <div className="page-container flex h-full flex-col">
           <div className="flex h-[var(--header-height)] items-center justify-between">
             <span className="flex items-center gap-3">
-              <Monogram />
+              <span className="site-brand__mark"><Monogram /></span>
               <span className="text-sm font-semibold tracking-tight">{profile.name}</span>
             </span>
             <button
@@ -177,14 +209,14 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="Mobile" className="mt-6 flex-1 overflow-y-auto">
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="site-menu__list divide-y divide-line border-y border-line">
               {sectionNav.map((item, index) => (
                 <li key={item.id}>
                   <SectionLink
                     id={item.id}
                     onNavigate={closeMenu}
                     aria-current={currentFor(item.id) ? "location" : undefined}
-                    className="flex items-baseline gap-4 py-4 text-2xl font-medium tracking-tight aria-[current=location]:text-accent"
+                    className="site-menu__link flex items-baseline gap-4 py-4 text-2xl font-medium tracking-tight aria-[current=location]:text-accent"
                   >
                     <span className="font-mono text-xs text-fg-subtle">
                       {String(index + 1).padStart(2, "0")}
@@ -212,6 +244,16 @@ export function SiteHeader() {
           </div>
         </div>
       </dialog>
+
+      {/* Floating Back to Top Button (Mobile Only) */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className={cn("back-to-top-btn", showBackToTop && "is-visible")}
+        aria-label="Back to top"
+      >
+        <ArrowUp className="size-5" strokeWidth={2.5} />
+      </button>
     </>
   );
 }

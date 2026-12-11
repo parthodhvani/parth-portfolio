@@ -6,7 +6,7 @@ export const profile: Profile = {
   title: "PHP Backend Developer",
   location: "Ahmedabad, Gujarat, India",
   email: "parthodhvani010@gmail.com",
-  headline: "I build the backend behind websites, online stores and the APIs that connect them.",
+  headline: "Building the web, one extraordinary experience at a time.",
   intro:
     "I work across Laravel applications, WordPress and WooCommerce backends, and Shopify integrations: custom CMS functionality, database-driven features and REST APIs that other systems depend on.",
   resumeUrl: null,

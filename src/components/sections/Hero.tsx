@@ -6,7 +6,7 @@ import type { IconName } from "@/content/types";
 import { SectionLink } from "@/components/layout/SectionLink";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { buttonArrow, buttonClasses } from "@/components/ui/button-styles";
-import { RequestFlowPanel } from "./hero/RequestFlowPanel";
+import { InteractiveDeveloperUniverse } from "./hero/InteractiveDeveloperUniverse";
 
 const HIGHLIGHTS: { label: string; icon: IconName }[] = [
   { label: "PHP", icon: "php" },
@@ -34,19 +34,12 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="hero-stage relative isolate overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 sm:pt-[calc(var(--header-height)+4.5rem)] lg:pb-28"
+      className="relative isolate overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 sm:pt-[calc(var(--header-height)+4.5rem)] lg:pb-28"
     >
       <div
         aria-hidden="true"
         className="hairline-grid absolute inset-0 -z-10 [mask-image:radial-gradient(80%_70%_at_30%_20%,#000_30%,transparent_75%)]"
       />
-      <div className="hero-orbit-scene" aria-hidden="true">
-        <span className="hero-orbit hero-orbit-a" />
-        <span className="hero-orbit hero-orbit-b" />
-        <span className="hero-orbit-core" />
-        <span className="hero-orbit-spark hero-orbit-spark-a" />
-        <span className="hero-orbit-spark hero-orbit-spark-b" />
-      </div>
       <div
         aria-hidden="true"
         className="ambient-float absolute -top-40 left-[-10%] -z-10 h-[34rem] w-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.14),transparent)] blur-2xl"
@@ -57,10 +50,10 @@ export function Hero() {
       />
 
       <div className="page-container grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 min-w-0">
           {current && (
             <p className="eyebrow flex animate-rise items-center gap-2.5 normal-case tracking-normal text-fg-muted">
-              <span aria-hidden="true" className="pulse-dot size-2 rounded-full bg-accent" />
+              <span aria-hidden="true" className="pulse-dot size-2 rounded-full bg-accent shrink-0" />
               <span>
                 Currently {current.role} at <span className="text-fg">{current.company}</span>
               </span>
@@ -75,7 +68,7 @@ export function Hero() {
               {profile.name} <span className="text-fg-subtle">—</span> {profile.title}
             </span>
             <span
-              className="mt-4 block max-w-[17ch] animate-lift text-display font-semibold sm:max-w-[19ch]"
+              className="mt-4 block max-w-[17ch] animate-lift text-display font-semibold sm:max-w-[19ch] break-words"
               style={{ animationDelay: "120ms" }}
             >
               {headlineLead}
@@ -91,18 +84,18 @@ export function Hero() {
           </p>
 
           <div
-            className="mt-9 flex animate-rise flex-wrap items-center gap-3"
+            className="mt-9 flex animate-rise flex-col sm:flex-row sm:flex-wrap items-center gap-3 w-full"
             style={{ animationDelay: "260ms" }}
           >
-            <SectionLink id="projects" className={buttonClasses("primary")}>
-              View projects <ArrowDown aria-hidden="true" className="size-4" />
+            <SectionLink id="projects" className={`${buttonClasses("primary")} w-full sm:w-auto justify-center`}>
+              View projects <ArrowDown aria-hidden="true" className="size-4 shrink-0" />
             </SectionLink>
-            <SectionLink id="contact" className={buttonClasses("secondary")}>
-              Contact me <ArrowRight aria-hidden="true" className={`size-4 ${buttonArrow}`} />
+            <SectionLink id="contact" className={`${buttonClasses("secondary")} w-full sm:w-auto justify-center`}>
+              Contact me <ArrowRight aria-hidden="true" className={`size-4 shrink-0 ${buttonArrow}`} />
             </SectionLink>
             {profile.resumeUrl && (
-              <a href={profile.resumeUrl} className={buttonClasses("ghost", "px-3")} download>
-                <FileText aria-hidden="true" className="size-4" />
+              <a href={profile.resumeUrl} className={`${buttonClasses("ghost", "px-3")} w-full sm:w-auto justify-center`} download>
+                <FileText aria-hidden="true" className="size-4 shrink-0" />
                 Resume (PDF)
               </a>
             )}
@@ -111,30 +104,43 @@ export function Hero() {
                 href={github.href}
                 target="_blank"
                 rel="noreferrer"
-                className={buttonClasses("ghost", "px-3")}
+                className={`${buttonClasses("ghost", "px-3")} w-full sm:w-auto justify-center`}
               >
-                <TechIcon name="github" className="size-[1.1rem]" />
+                <TechIcon name="github" className="size-[1.1rem] shrink-0" />
                 GitHub
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
           </div>
 
-          <div className="mt-12 animate-rise" style={{ animationDelay: "320ms" }}>
-            <p className="eyebrow">Core stack</p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
-              {HIGHLIGHTS.map((item) => (
-                <li key={item.label} className="flex items-center gap-2 text-sm text-fg-muted">
-                  <TechIcon name={item.icon} className="size-4 text-fg-subtle" />
-                  {item.label}
-                </li>
-              ))}
-            </ul>
+          <div className="hero-stack mt-12 animate-rise" style={{ animationDelay: "320ms" }}>
+            <div className="hero-stack__heading">
+              <p className="eyebrow">Core stack</p>
+              <span aria-hidden="true">TOOLS I BUILD WITH</span>
+            </div>
+            <div className="hero-stack__marquee" role="region" aria-label="Core technology stack">
+              <ul className="hero-stack__track">
+                {HIGHLIGHTS.map((item) => (
+                  <li key={item.label} className="hero-stack__item">
+                    <TechIcon name={item.icon} className="size-4 text-accent shrink-0" />
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+              <ul className="hero-stack__track" aria-hidden="true">
+                {HIGHLIGHTS.map((item) => (
+                  <li key={`duplicate-${item.label}`} className="hero-stack__item">
+                    <TechIcon name={item.icon} className="size-4 text-accent shrink-0" />
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="animate-rise lg:col-span-5" style={{ animationDelay: "240ms" }}>
-          <RequestFlowPanel />
+        <div className="animate-rise lg:col-span-5 min-w-0" style={{ animationDelay: "240ms" }}>
+          <InteractiveDeveloperUniverse />
         </div>
       </div>
     </section>
