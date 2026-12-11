@@ -466,7 +466,7 @@ export const projects: Project[] = [
       "Four to five custom WordPress sites built with bespoke themes and Advanced Custom Fields for dynamic content.",
     categories: ["wordpress"],
     stack: ["WordPress", "PHP", "ACF", "MySQL"],
-    caseStudy: false,
+    caseStudy: true,
     highlights: [],
   },
   {
@@ -477,7 +477,7 @@ export const projects: Project[] = [
       "A tourism website built with Divi for design flexibility, optimised for performance and responsiveness.",
     categories: ["wordpress"],
     stack: ["WordPress", "Divi", "PHP", "ACF", "MySQL"],
-    caseStudy: false,
+    caseStudy: true,
     highlights: [],
   },
   {
@@ -488,7 +488,7 @@ export const projects: Project[] = [
       "A fully custom WordPress theme built from scratch, focused on clean code and performance.",
     categories: ["wordpress"],
     stack: ["WordPress", "PHP", "ACF", "MySQL"],
-    caseStudy: false,
+    caseStudy: true,
     highlights: [],
   },
 ];

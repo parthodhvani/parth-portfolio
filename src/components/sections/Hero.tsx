@@ -34,19 +34,26 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 sm:pt-[calc(var(--header-height)+4.5rem)] lg:pb-28"
+      className="hero-stage relative isolate overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 sm:pt-[calc(var(--header-height)+4.5rem)] lg:pb-28"
     >
       <div
         aria-hidden="true"
         className="hairline-grid absolute inset-0 -z-10 [mask-image:radial-gradient(80%_70%_at_30%_20%,#000_30%,transparent_75%)]"
       />
+      <div className="hero-orbit-scene" aria-hidden="true">
+        <span className="hero-orbit hero-orbit-a" />
+        <span className="hero-orbit hero-orbit-b" />
+        <span className="hero-orbit-core" />
+        <span className="hero-orbit-spark hero-orbit-spark-a" />
+        <span className="hero-orbit-spark hero-orbit-spark-b" />
+      </div>
       <div
         aria-hidden="true"
-        className="absolute -top-40 left-[-10%] -z-10 h-[34rem] w-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.13),transparent)] blur-2xl"
+        className="ambient-float absolute -top-40 left-[-10%] -z-10 h-[34rem] w-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.14),transparent)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="absolute top-40 right-[-15%] -z-10 h-[30rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(167_139_250/0.09),transparent)] blur-2xl"
+        className="ambient-float-slow absolute top-40 right-[-15%] -z-10 h-[30rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(124_58_237/0.12),transparent)] blur-2xl"
       />
 
       <div className="page-container grid items-center gap-14 lg:grid-cols-12 lg:gap-10">

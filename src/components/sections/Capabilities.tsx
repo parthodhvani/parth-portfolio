@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { Code2, ShoppingBag, PlugZap } from "lucide-react";
 import { capabilityGroups } from "@/content/capabilities";
 import { projects } from "@/content/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+const GROUP_ICONS = [Code2, ShoppingBag, PlugZap];
 
 export function Capabilities() {
   return (
@@ -28,13 +30,16 @@ export function Capabilities() {
               data-reveal
               style={{ "--reveal-delay": groupIndex * 90 } as React.CSSProperties}
             >
-              <div className="border-t border-accent/40 pt-5">
+              <div className="rounded-2xl border border-line bg-white p-5 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg">
+                <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-violet-50 text-blue-600 shadow-inner">
+                  {(() => { const Icon = GROUP_ICONS[groupIndex % GROUP_ICONS.length]; return <Icon className="size-6" strokeWidth={1.7} />; })()}
+                </div>
                 <h3 className="text-h3">{group.title}</h3>
-                <p className="mt-2 text-sm text-fg-muted">{group.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{group.summary}</p>
               </div>
-              <ul className="mt-6 divide-y divide-line border-y border-line">
+              <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white px-5">
                 {group.items.map((item) => (
-                  <li key={item.title} className="py-4">
+                  <li key={item.title} className="py-4 transition-transform duration-300 hover:translate-x-1">
                     <h4 className="text-[0.95rem] font-medium tracking-tight">{item.title}</h4>
                     <p className="mt-1 text-sm text-fg-muted">{item.description}</p>
                     {item.evidence.length > 0 && (

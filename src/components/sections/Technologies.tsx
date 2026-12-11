@@ -98,9 +98,11 @@ export function Technologies() {
                 {group.items.map((tech) => (
                   <li
                     key={tech.name}
-                    className="group relative flex gap-4 border-r border-b border-line p-4 transition-colors sm:p-5 duration-200 hover:bg-surface/70"
+                    data-reveal
+                    className="tech-glow group relative flex gap-4 border-r border-b border-line bg-white/80 p-4 transition-colors sm:p-5"
+                    style={{ "--tech-glow": tech.level === "professional" ? "rgb(37 99 235 / .42)" : tech.level === "project" ? "rgb(124 58 237 / .36)" : "rgb(8 145 178 / .30)", "--reveal-delay": (group.items.indexOf(tech) % 6) * 55 } as React.CSSProperties}
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg sm:size-11 border border-line bg-surface-2 text-fg-muted transition-colors duration-200 group-hover:border-line-strong group-hover:text-fg">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-blue-100 bg-gradient-to-br from-white to-blue-50 text-blue-600 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md sm:size-11">
                       <TechIcon name={tech.icon} />
                     </span>
                     <div className="min-w-0">

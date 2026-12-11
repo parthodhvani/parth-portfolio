@@ -63,7 +63,7 @@ export function RequestFlowPanel() {
         ))}
       </pre>
 
-      <div className="border-t border-line bg-bg/40 px-4 pt-4 pb-3">
+      <div className="border-t border-line bg-slate-50 px-4 pt-4 pb-3">
         <svg
           viewBox="0 0 400 112"
           className="h-auto w-full"
@@ -80,24 +80,24 @@ export function RequestFlowPanel() {
               markerHeight="6"
               orient="auto"
             >
-              <path d="M0 0 L8 4 L0 8 z" fill="rgb(255 255 255 / 0.35)" />
+              <path d="M0 0 L8 4 L0 8 z" fill="rgb(71 85 105 / 0.45)" />
             </marker>
           </defs>
           <path
             d="M114 26 H144"
-            stroke="rgb(255 255 255 / 0.22)"
+            stroke="rgb(71 85 105 / 0.30)"
             strokeDasharray="3 3"
             markerEnd="url(#arrow)"
           />
           <path
             d="M254 26 H284"
-            stroke="rgb(255 255 255 / 0.22)"
+            stroke="rgb(71 85 105 / 0.30)"
             strokeDasharray="3 3"
             markerEnd="url(#arrow)"
           />
           <path
             d="M200 46 V72"
-            stroke="rgb(255 255 255 / 0.22)"
+            stroke="rgb(71 85 105 / 0.30)"
             strokeDasharray="3 3"
             markerEnd="url(#arrow)"
           />
@@ -110,8 +110,8 @@ export function RequestFlowPanel() {
                 width="108"
                 height="40"
                 rx="7"
-                fill={index === 1 ? "rgb(94 234 212 / 0.08)" : "rgb(255 255 255 / 0.03)"}
-                stroke={index === 1 ? "rgb(94 234 212 / 0.45)" : "rgb(255 255 255 / 0.14)"}
+                fill={index === 1 ? "rgb(37 99 235 / 0.08)" : "rgb(37 99 235 / 0.035)"}
+                stroke={index === 1 ? "rgb(37 99 235 / 0.40)" : "rgb(71 85 105 / 0.25)"}
               />
               <text
                 x={node.x + 54}
@@ -137,8 +137,8 @@ export function RequestFlowPanel() {
             width="108"
             height="32"
             rx="7"
-            fill="rgb(167 139 250 / 0.07)"
-            stroke="rgb(167 139 250 / 0.35)"
+            fill="rgb(124 58 237 / 0.07)"
+            stroke="rgb(124 58 237 / 0.35)"
           />
           <text
             x="200"

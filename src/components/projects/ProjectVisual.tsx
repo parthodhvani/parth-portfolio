@@ -192,7 +192,7 @@ export function ProjectVisual({ project, className }: { project: Project; classN
   return (
     <div
       className={cn(
-        "@container relative flex min-h-60 flex-col overflow-hidden rounded-xl border border-line bg-surface sm:min-h-80",
+        "@container relative flex min-h-52 flex-col overflow-hidden rounded-xl border border-line bg-surface sm:min-h-60",
         className,
       )}
     >

@@ -32,8 +32,32 @@ export function About() {
           }
         />
 
-        <div className="mt-14 grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="space-y-5 text-lede text-fg-muted md:col-span-7" data-reveal>
+        <div className="mt-12 grid gap-8 md:grid-cols-12 md:gap-8">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-panel md:col-span-4" data-reveal>
+            <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-blue-100 blur-3xl" />
+            <div className="relative flex h-full flex-col items-center justify-center text-center">
+              <div className="relative mb-5">
+                <span className="absolute -inset-3 rounded-full bg-gradient-to-br from-blue-200 via-violet-200 to-cyan-100 blur-xl opacity-80" />
+                <img
+                  src="https://avatars.githubusercontent.com/u/127200662?v=4"
+                  alt="Parth Odhavani GitHub profile avatar"
+                  width={176}
+                  height={176}
+                  loading="lazy"
+                  decoding="async"
+                  className="relative size-36 rounded-full border-4 border-white object-cover shadow-xl sm:size-44"
+                />
+                <span className="absolute bottom-2 right-2 size-5 rounded-full border-4 border-white bg-emerald-500" />
+              </div>
+              <p className="text-xl font-semibold tracking-tight text-fg">{profile.name}</p>
+              <p className="mt-1 text-sm text-fg-muted">{profile.title}</p>
+              <span className="mt-5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
+                Backend · APIs · Integrations
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-5 text-lede text-fg-muted md:col-span-4" data-reveal>
             <p>
               I'm a PHP developer based in Ahmedabad. Since starting as a backend intern in January
               2024, most of my work has lived behind the interface:{" "}
@@ -55,7 +79,7 @@ export function About() {
           </div>
 
           <dl
-            className="divide-y divide-line self-start rounded-xl border border-line bg-surface/60 md:col-span-5"
+            className="divide-y divide-line self-start overflow-hidden rounded-2xl border border-line bg-white shadow-panel md:col-span-4"
             data-reveal
             style={{ "--reveal-delay": 120 } as React.CSSProperties}
           >

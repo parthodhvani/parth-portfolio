@@ -5,6 +5,7 @@ import {
   Scripts,
   createRootRoute,
   useRouter,
+  useLocation,
 } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
@@ -26,8 +27,8 @@ export const Route = createRootRoute({
       { title: SITE_NAME },
       { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "author", content: profile.name },
-      { name: "theme-color", content: "#0a0e14" },
-      { name: "color-scheme", content: "dark" },
+      { name: "theme-color", content: "#f6f8fc" },
+      { name: "color-scheme", content: "light" },
     ],
     links: [
       {
@@ -86,9 +87,13 @@ function SiteLayout({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+
   return (
     <SiteLayout>
-      <Outlet />
+      <div key={pathname} className="route-transition">
+        <Outlet />
+      </div>
     </SiteLayout>
   );
 }
